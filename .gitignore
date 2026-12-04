@@ -1,0 +1,28 @@
+## .NET / C# standard ignore
+[Bb]in/
+[Oo]bj/
+publish/
+publish-standalone/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+
+## Runtime user state
+settings.json
+backup_defaults.json
+
+## OS generated
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+## Local tool caches
+.dotnet/
+.appdata/
+.localappdata/
+.nuget/

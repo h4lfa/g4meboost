@@ -4,16 +4,25 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationManifest>App.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <AssemblyName>G4meBoost</AssemblyName>
     <RootNamespace>G4meBoost</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <Authors>h4lfa</Authors>
     <Company>h4lfa</Company>
     <Product>G4meB∞st</Product>
     <Copyright>© 2026 h4lfa</Copyright>
-    <Description>Windows 11 Gaming Optimizer by h4lfa</Description>
+    <Description>Windows 10/11 Gaming Optimizer v2.0 by h4lfa</Description>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>false</SelfContained>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\app.png" />
+    <Resource Include="Assets\logo.svg" />
+  </ItemGroup>
 </Project>

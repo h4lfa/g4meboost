@@ -6,7 +6,6 @@ using G4meBoost.Localization;
 
 namespace G4meBoost.Converters
 {
-    /// <summary>Converts a localization key to its display string.</summary>
     public class LocConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -20,7 +19,6 @@ namespace G4meBoost.Converters
             => throw new NotSupportedException();
     }
 
-    /// <summary>Converts boolean to Visibility (true=Visible, false=Collapsed).</summary>
     public class BoolToVisibilityConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -30,7 +28,6 @@ namespace G4meBoost.Converters
             => value is Visibility.Visible;
     }
 
-    /// <summary>Inverts a boolean value.</summary>
     public class InverseBoolConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -40,11 +37,24 @@ namespace G4meBoost.Converters
             => value is bool b && !b;
     }
 
-    /// <summary>Converts non-empty string to Visible.</summary>
     public class StringToVisibilityConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
             => value is string s && !string.IsNullOrEmpty(s) ? Visibility.Visible : Visibility.Collapsed;
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            => throw new NotSupportedException();
+    }
+
+    /// <summary>Compares value and parameter; returns Visibility.Visible if equal.</summary>
+    public class EqualityToVisibilityConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value == null || parameter == null) return Visibility.Collapsed;
+            return string.Equals(value.ToString(), parameter.ToString(), StringComparison.OrdinalIgnoreCase)
+                ? Visibility.Visible : Visibility.Collapsed;
+        }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
             => throw new NotSupportedException();
